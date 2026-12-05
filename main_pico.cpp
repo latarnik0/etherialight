@@ -15,6 +15,14 @@
 #define I2C_SDA 8 // GPIO8
 #define I2C_SCL 9 // GPIO9
 
+static constexpr int BH1750_DATA_BUFFER_SIZE = 2;
+
+void processLightSensorData(uint8_t addr, char dataBuffer[BH1750_DATA_BUFFER_SIZE])
+{
+    uint16_t raw = ((uint16_t)dataBuffer[0] << 8) | dataBuffer[1];
+    uint32_t lux = ((uint32_t)raw * 5) / 6;
+}
+
 void setupPicoI2C()
 {
     // I2C Initialisation. Using it at 400Khz.

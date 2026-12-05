@@ -34,8 +34,10 @@ project(lts_pico C CXX ASM)
 pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
-
-add_executable(lts_pico main_pico.cpp )
+add_executable(lts_pico 
+    main_pico.cpp
+    dsp/dsp.cpp
+)
 
 pico_set_program_name(lts_pico "lts_pico")
 pico_set_program_version(lts_pico "0.1")
