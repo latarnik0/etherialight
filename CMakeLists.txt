@@ -35,14 +35,14 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(lts_pico lts_pico.c )
+add_executable(lts_pico main_pico.cpp )
 
 pico_set_program_name(lts_pico "lts_pico")
 pico_set_program_version(lts_pico "0.1")
 
 # Modify the below lines to enable/disable output over UART/USB
 pico_enable_stdio_uart(lts_pico 0)
-pico_enable_stdio_usb(lts_pico 0)
+pico_enable_stdio_usb(lts_pico 1)
 
 # Add the standard library to the build
 target_link_libraries(lts_pico
