@@ -1,33 +1,26 @@
-/*
-*
-* snake_case is for built-in pico functions
-* camelCase is for functions created by user
-*
-*/
-
 #include <stdio.h>
 #include "pico/stdlib.h"
 #include "pico/binary_info.h"
 #include "hardware/i2c.h"
 
-// I2C running at 400KHz.
 #define I2C_PORT i2c0
-#define I2C_SDA 8 // GPIO8
-#define I2C_SCL 9 // GPIO9
+#define I2C_SDA 8
+#define I2C_SCL 9
 
-static constexpr int BH1750_DATA_BUFFER_SIZE = 2;
+#define BH1750_DATA_BUFFER_SIZE 2
 
 void processLightSensorData(uint8_t addr, char dataBuffer[BH1750_DATA_BUFFER_SIZE])
 {
     uint16_t raw = ((uint16_t)dataBuffer[0] << 8) | dataBuffer[1];
     uint32_t lux = ((uint32_t)raw * 5) / 6;
+    (void)addr;
+    (void)lux;
 }
 
-void setupPicoI2C()
+void setupPicoI2C(void)
 {
-    // I2C Initialisation. Using it at 400Khz.
-    i2c_init(I2C_PORT, 400*1000);
-    
+    i2c_init(I2C_PORT, 400 * 1000);
+
     gpio_set_function(I2C_SDA, GPIO_FUNC_I2C);
     gpio_set_function(I2C_SCL, GPIO_FUNC_I2C);
     gpio_pull_up(I2C_SDA);
@@ -39,7 +32,7 @@ bool isAddrReserved(uint8_t addr)
     return (addr & 0x78) == 0 || (addr & 0x78) == 0x78;
 }
 
-int main()
+int main(void)
 {
     stdio_init_all();
     setupPicoI2C();

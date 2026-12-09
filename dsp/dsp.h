@@ -1,8 +1,9 @@
-#include <stdio.h>
-#include "pico/stdlib.h"
+#ifndef DSP_H
+#define DSP_H
 
-static constexpr int DDS_RESOLUTION = 4096;
-static int16_t SINE_LUT[DDS_RESOLUTION];
+#include <stdint.h>
+
+#define DDS_RESOLUTION 4096
 
 struct NCO
 {
@@ -14,3 +15,5 @@ int32_t mixWavesIntoOne(int32_t wave1, int32_t wave2, int32_t wave3, uint32_t se
 int32_t lowPassFilter(int32_t sumOfWaves, uint32_t sensorReading);
 int32_t reverbEffect(int32_t sumOfWaves, uint32_t sensorReading);
 int32_t chorusEffect(int32_t sumOfWaves, uint32_t sensorReading);
+
+#endif
