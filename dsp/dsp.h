@@ -1,7 +1,15 @@
 #ifndef DSP_H
 #define DSP_H
 
+#include <stdio.h>
+#include <stdlib.h>
 #include <stdint.h>
+
+#define LUT_SIZE 4096
+#define LUT_SHIFT 20
+
+static int16_t SINE_LUT[LUT_SIZE];
+static const uint16_t DAC_SAMPLING_FREQ = 44100; // in Hz
 
 typedef struct
 {
@@ -9,6 +17,7 @@ typedef struct
     uint32_t phase;
 } NCO;
 
+void writeWavHeader(FILE *file, uint32_t numSamples);
 void initSineLut(void);
 void ncoInit(NCO *nco, double freqHz);
 int16_t ncoNextSample(NCO *nco);

@@ -2,13 +2,33 @@
 #include <math.h>
 
 #include "dsp.h"
-#include "components/dynamic_array.h"
 
-#define LUT_SIZE 4096
-#define LUT_SHIFT 20
+void writeWavHeader(FILE *file, uint32_t numSamples)
+{
+    uint32_t dataSize   = numSamples * sizeof(int16_t);
+    uint32_t chunkSize  = 36 + dataSize;
+    uint32_t fmtSize    = 16;
+    uint16_t audioFmt   = 1; // 1 = PCM (nieskompresowany)
+    uint16_t channels   = 1; // Mono
+    uint32_t sampleRate = DAC_SAMPLING_FREQ;
+    uint32_t byteRate   = DAC_SAMPLING_FREQ * channels * sizeof(int16_t);
+    uint16_t blockAlign = channels * sizeof(int16_t);
+    uint16_t bitsPerSmp = 16;
 
-static int16_t SINE_LUT[LUT_SIZE];
-static const uint16_t DAC_SAMPLING_FREQ = 44100; // in Hz
+    fwrite("RIFF", 1, 4, file);
+    fwrite(&chunkSize,  4, 1, file);
+    fwrite("WAVE", 1, 4, file);
+    fwrite("fmt ", 1, 4, file);
+    fwrite(&fmtSize,    4, 1, file);
+    fwrite(&audioFmt,   2, 1, file);
+    fwrite(&channels,   2, 1, file);
+    fwrite(&sampleRate, 4, 1, file);
+    fwrite(&byteRate,   4, 1, file);
+    fwrite(&blockAlign, 2, 1, file);
+    fwrite(&bitsPerSmp, 2, 1, file);
+    fwrite("data", 1, 4, file);
+    fwrite(&dataSize,   4, 1, file);
+}
 
 void initSineLut(void)
 {
